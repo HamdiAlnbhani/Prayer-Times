@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRAYER TIMES</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+    <style>
+
+        .bg-light,
+        .btn-primary {
+            background-color: rgb(83, 104, 5) !important;
+        }
+
+        body {
+            background: #eae7e7ac;
+            font-family:"Almarai",sans-serif;
+        }
+
+        .todayprayer {
+            padding: 16px 0;
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -webkit-box-pack: justify;
+            -ms-flex-pack: justify;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            list-style: none;
+            margin: 0;
+        }
+
+        ul {
+            display: block;
+            list-style-type: disc;
+            margin-block-start: 1em;
+            margin-block-end: 1em;
+            padding-inline-start: 40px;
+            unicode-bidi: isolate;
+        }
+
+        .todayprayer .onprayer {
+            text-align: center;
+            padding: 5px 0;
+            border: 1px solid rgb(174, 204, 140);
+            border-width: 5px 1px;
+            margin: 5px 2px;
+            -webkit-box-flex: 1;
+            -ms-flex: 1 1 79px;
+            flex: 1 1 79px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+
+        }
+
+        .icon {
+            width: 35px;
+            height: 35px;
+            margin: auto;
+
+        }
+
+        time {
+            direction: ltr !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR  -->
+    <nav class="navbar navbar-light bg-light fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand " style="color:white;" href="#">EN</a>
+        </div>
+    </nav>
+    <!-- //NAVBAR // -->
+    <!-- MAIN CONTENT -->
+    <div class="container" style="margin-top: 100px;">
+
+        <!-- HEADER -->
+        <div class="card text-center">
+            <h2 class="card-header">
+                مواقيت الصلاة
+            </h2>
+
+            <div class="card-body">
+                <!-- INPUT SEARCH -->
+                <div class="input-group mb-3 ">
+                    <input type="text" class="form-control" id="taableInput" placeholder="ابحث على مدينتك...تعز-اليمن"
+                        style="direction: rtl;">
+                </div>
+                <!--// INPUT SEARCH// -->
+                <!-- BUTTON  -->
+                <button type="button" class="btn btn-primary " style=" border: 5px solid rgb(83, 104, 5);
+                  border-radius: 5px;"onclick="getPosition()">! جد مكاني</button>
+                <button type="button" class="btn btn-primary " onclick="getCountryAndCity();return false;" style="border: 5px solid rgb(83, 104, 5);
+                  border-radius: 2px;">! بحث</button>
+                <!-- ///BUTTON// -->
+            </div>
+
+        </div>
+        <!-- //HEADER// -->
+        <!-- BODY -->
+        <div class="card mt-5">
+            <h5 style="padding-top:10px;padding-right:10px; direction: rtl;color: #017cbd;" id="city">مواقيت الصلاة والأذان في تعز</h5>
+            <h5 style="padding-top:10px;padding-right:10px; direction: rtl;" id="date">الأحد 22 ربيع الأول 1447 هجرية الموافق 2025/09/14</h5>
+
+            <div class="card-body " style="text-align: center;">
+                <div class="bg-light">
+                    <div>
+                        <h3 style="color:wheat;" id="prayer-name">الفجر</h3>
+                    </div>
+                <div>
+                    <h1 style="color: white;" id="countdown">
+                        03 <span style="font-size: 40px;">:</span>28<span style="font-size: 40px;">:</span>25
+                    </h1>
+                </div>
+                    <div>
+                        <h6 class="pb-2" style="color:wheat;" id="prayer-next">يتبقى على صلاة الفجر</h6>
+                    </div>
+
+                </div>
+                <div>
+                    <div id="time-current">
+                        <h3 style="color: #585858;" >
+                            01:28:25 AM
+                        </h3>
+                    </div>
+                    <div id="time-in-city-current">
+                        <h6>الوقت في تعز الان</h6>
+                    </div>
+                </div>
+
+
+                <ul class="todayprayer " style="direction: rtl !important;" id="paryerTime">
+
+
+                    <li class="onprayer ">
+                        <time>4:38 AM</time>
+
+                        <img class="icon " src="fajr.svg" srcset="">
+                        <div class="temp">الفجر </div>
+                    </li>
+
+                    <li class="onprayer ">
+                        <time>5:53 AM</time>
+
+                        <img class="icon " src="shroq.PNG" srcset="">
+                        <div class="temp">الشروق</div>
+                    </li>
+
+                    <li class="onprayer">
+                        <time>12:04 PM</time>
+
+                        <img class="icon " src="dhuhr.svg" srcset="">
+                        <div class="temp">الظُّهْر</div>
+                    </li>
+
+
+
+                    <li class="onprayer ">
+                        <time>15:18 PM</time>
+
+                        <img class="icon " src="asr.svg" srcset="">
+                        <div class="temp">العَصر</div>
+                    </li>
+
+                    <li class="onprayer ">
+                        <time>18:15 PM</time>
+
+                        <img class="icon " src="maghrib.svg" srcset="">
+                        <div class="temp">المَغرب</div>
+                    </li>
+
+
+                    <li class="onprayer">
+                        <time>19:45 PM</time>
+
+                        <img class="icon " src="isha.svg" srcset="">
+                        <div class="temp">العِشاء</div>
+                    </li>
+                </ul>
+
+
+
+
+
+            </div>
+
+
+
+        </div>
+
+        <!-- //BODY// -->
+
+
+
+
+    </div>
+    <!-- //MAIN CONTENT// -->
+
+    <script>
+         let countdownInterval;
+        function prayerTime(city, country) {
+            let CurrentDate = new Date()
+            let CurrentDateString = (CurrentDate.getDay() + 21) + "-" + (CurrentDate.getMonth() + 1) + "-" + CurrentDate.getFullYear()
+            let url = "https://api.aladhan.com/v1/timingsByCity/" + CurrentDateString + "?" + "city=" + city + "&country=" + country
+            axios.get(url)
+
+
+                .then((response) => {
+                    const paryerTime = response.data.data
+
+                    //  get city
+                    document.getElementById("city").innerHTML = ""
+
+               document.getElementById("city").innerHTML = 
+                        ` 
+             <h5 style="padding-top:10px;padding-right: 10px; direction: rtl;color: #017cbd;" id="city">مواقيت الصلاة
+                والأذان في  ${city} </h5>
+                `
+                   
+                    //   get current date
+                    document.getElementById("date").innerHTML = ""
+
+
+                    let date =
+                        `
+                <h5 style="padding-top:10px;padding-right: 10px; direction: rtl;" id="date">${paryerTime.date.hijri.weekday.ar + " " + paryerTime.date.hijri.month.days + " " + paryerTime.date.hijri.month.ar + " " + paryerTime.date.hijri.year + " " + " هجرية الموافق" + " " + paryerTime.date.gregorian.date} 
+                </h5>
+                 `
+                    document.getElementById("date").innerHTML = date
+
+
+
+
+                    //     get paryerTime 
+
+                    document.getElementById("paryerTime").innerHTML = ""
+                    let content =
+                        `
+
+                    <li class="onprayer ">
+                        <time>${paryerTime.timings.Fajr}</time>
+
+                        <img class="icon " src="fajr.svg" srcset="">
+                        <div class="temp">الفجر </div>
+                    </li>
+
+                    <li class="onprayer ">
+                        <time>${paryerTime.timings.Sunrise}</time>
+
+                        <img class="icon " src="shroq.PNG" srcset="">
+                        <div class="temp">الشروق</div>
+                    </li>
+
+                    <li class="onprayer">
+                        <time>${paryerTime.timings.Dhuhr}</time>
+
+                        <img class="icon " src="dhuhr.svg" srcset="">
+                        <div class="temp">الظُّهْر</div>
+                    </li>
+
+
+
+                    <li class="onprayer ">
+                        <time>${paryerTime.timings.Asr}</time>
+
+                        <img class="icon " src="asr.svg" srcset="">
+                        <div class="temp">العَصر</div>
+                    </li>
+
+                    <li class="onprayer ">
+                        <time>${paryerTime.timings.Maghrib}</time>
+
+                        <img class="icon " src="maghrib.svg" srcset="">
+                        <div class="temp">المَغرب</div>
+                    </li>
+
+
+                    <li class="onprayer">
+                        <time>${paryerTime.timings.Isha}</time>
+
+                        <img class="icon " src="isha.svg" srcset="">
+                        <div class="temp">العِشاء</div>
+                    </li>
+                </ul>
+
+
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+            `
+                    document.getElementById("paryerTime").innerHTML = content
+
+
+
+                    const timeStamp = new Date((paryerTime.date.timestamp) * 1000)
+
+                    const currentTime = {
+                        hour: "numeric",
+                        minute: "2-dijit",
+                        timezone: paryerTime.meta.timezone
+                    }
+
+                    document.getElementById("time-in-city-current").innerHTML = ""
+                    document.getElementById("time-in-city-current").innerHTML =
+                        `
+            
+                <h6>الوقت في ${city} الان</h6>
+
+           `
+
+                    let prayerNAme =
+                    {
+                        Fajr: paryerTime.timings.Fajr,
+                        Sunrise: paryerTime.timings.Sunrise,
+                        Dhuhr: paryerTime.timings.Dhuhr,
+                        Asr: paryerTime.timings.Asr,
+                        Maghrib: paryerTime.timings.Maghrib,
+                        Isha: paryerTime.timings.Isha
+                    }
+
+                    countdown(prayerNAme)
+
+                })
+                .catch((error) => {
+                alert("error")
+            })
+
+        }
+       
+        function countdown(prayerNAme) {
+            if (countdownInterval) {
+                clearInterval(countdownInterval)
+            }
+
+            countdownInterval = setInterval(() => {
+                let upcoming = getNextPrayer(prayerNAme)
+                let now = new Date()
+                let diff = upcoming.time - now
+                if (diff <= 0) {
+                    document.getElementById("prayer-next").innerText = "حان الان وقت صلاة" + upcoming.name
+                    document.getElementById("countdown").innerHTML = ""
+                    document.getElementById("countdown").innerHTML =
+                        `
+            00
+            <span style="font-size: 40px;">:</span>
+            00
+            <span style="font-size: 40px;">:</span>
+            00
+
+            `
+                    return
+
+                }
+
+                let convert = upcoming.name
+                let convertName
+                switch (convert) {
+                    case "Fajr": convertName = "الفجر"
+                        break
+                    case "Sunrise": convertName = "الشروق"
+                        break
+                    case "Dhuhr": convertName = "الضهر"
+                        break
+                    case "Asr": convertName = "العصر"
+                        break
+                    case "Maghrib": convertName = "المغرب"
+                        break
+                    case "Isha": convertName = "العشاء"
+                        break
+
+                }
+
+                let hours = Math.floor(diff / 1000 / 60 / 60)
+                let minutes = Math.floor((diff / 1000 / 60) % 60)
+
+                let seconds = Math.floor((diff / 1000) % 60)
+                document.getElementById("prayer-name").innerText = convertName
+                document.getElementById("prayer-next").innerText = 
+                `
+                يتبقى على صلاة ${convertName}
+                `
+                document.getElementById("countdown").innerHTML = 
+                `
+                 
+            ${hours.toString().padStart(2, "0")}
+                <span style="font-size: 40px;">:</span>
+                
+            ${minutes.toString().padStart(2, "0")}
+                <span style="font-size: 40px;">:</span>
+                
+            ${seconds.toString().padStart(2, "0")}
+                `
+
+                let hour = now.getHours()
+                let minutee = now.getMinutes().toString().padStart(2, "0")
+                let second = now.getSeconds().toString().padStart(2, "0")
+                let period = hour >= 12 ? "PM" : "AM"
+                hour = hour % 12
+                hour = hour ? hour : 12
+                hour = hour.toString().padStart(2, "0")
+                let currentTime1 =
+                    `
+            ${hour}:${minutee}:${second} ${period}
+            `
+                document.getElementById("time-current").innerHTML = ""
+                document.getElementById("time-current").innerHTML = `
+                        <h3 style="color: #585858;" >${currentTime1}</h3>`
+            }, 1000)
+        }
+
+
+        function getCountryAndCity() {
+            let input = document.getElementById("taableInput").value
+            let inputContent = input.split(/[-\/]+/)
+            if (inputContent.length < 2) {
+               alert ("(الرجى اعادة كتابة اسم المدينة مع اسم الدولة مثالا على ذالك (تعز-اليمن")
+            }else {
+            let city = inputContent[0].trim()
+            let country = inputContent[1].trim()
+            prayerTime(city, country)
+            }
+        }
+        function getNextPrayer(prayerNAme) {
+            let now = new Date()
+            let today = now.toISOString().split("T")[0]
+            let upcoming = null
+            for (let [name, time] of Object.entries(prayerNAme)) {
+                let prayerDate = new Date(`${today}T${time}:00`)
+                if (prayerDate > now) {
+                    upcoming = { name, time: prayerDate }
+                    break
+                }
+            }
+            if (!upcoming) {
+                let tomorrow = new Date(now)
+                tomorrow.setDate(now.getDate() + 1)
+                let tomorrowDate = tomorrow.toISOString().split("T")[0]
+                upcoming = { name: "Fajr", time: new Date(`${tomorrowDate}T${prayerNAme.Fajr}:00`) }
+            }
+            return upcoming
+        }
+        function getPosition(){
+            alert("سيتم اضافة هذه الميزة قريبا")
+        }
+        prayerTime("تعز", "اليمن")
+    </script>
+</body>
+
+</html>
